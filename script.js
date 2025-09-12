@@ -1,26 +1,28 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const addButton = document.querySelector("#addButton");
-  const taskInput = document.querySelector("#taskInput");
-  const taskList = document.querySelector("#taskList");
+document.addEventListener("DOMContentLoaded", function() {
+  let addBtn = document.getElementById("addButton");
+  let input = document.getElementById("taskInput");
+  let list = document.getElementById("taskList");
 
-  addButton.addEventListener("click", () => {
-    const taskText = taskInput.value.trim();
+  addBtn.onclick = function() {
+    let txt = input.value.trim();
+    console.log("Adding task:", txt); // just to check if it's working
 
-    if (taskText !== "") {
-      const li = document.createElement("li");
-      li.textContent = taskText;
+    if (txt.length > 0) {
+      let li = document.createElement("li");
+      li.innerText = txt;
 
-      const removeButton = document.createElement("button");
-      removeButton.textContent = "Remove";
-      removeButton.addEventListener("click", () => {
-        taskList.removeChild(li);
-      });
+      let delBtn = document.createElement("button");
+      delBtn.innerText = "Remove";
+      delBtn.onclick = function() {
+        list.removeChild(li);
+      };
 
-      li.appendChild(removeButton);
-      taskList.appendChild(li);
+      li.appendChild(delBtn);
+      list.appendChild(li);
 
-      taskInput.value = "";
+      input.value = "";
     }
-  });
+  };
 });
+
 
