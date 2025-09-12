@@ -21,6 +21,10 @@ document.addEventListener("DOMContentLoaded", function() {
       list.appendChild(li);
 
       input.value = "";
+
+
+      let addBtn = document.getElementById("addButton");
+
     }
   };
 });
