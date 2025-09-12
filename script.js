@@ -1,29 +1,75 @@
 document.addEventListener("DOMContentLoaded", function() {
-  let addBtn = document.getElementById("addButton");
+  let tasks = [];
   let input = document.getElementById("taskInput");
+  let addBtn = document.getElementById("addButton");
   let list = document.getElementById("taskList");
+  let filter = document.getElementById("filter");
 
-  addBtn.onclick = function() {
+  // add a task
+  addBtn.addEventListener("click", function() {
     let txt = input.value.trim();
-    console.log("Adding task:", txt); // just to check if it's working
+    if (!txt) return;
 
-    if (txt.length > 0) {
+    let task = {
+      id: Date.now(),
+      title: txt,
+      done: false
+    };
+
+    tasks.push(task);
+    input.value = "";
+    showTasks();
+  });
+
+  // show tasks
+  function showTasks() {
+    list.innerHTML = "";
+    let f = filter.value;
+
+    let filtered = tasks.filter(t => {
+      if (f === "all") return true;
+      if (f === "completed") return t.done;
+      if (f === "pending") return !t.done;
+    });
+
+    filtered.forEach(t => {
       let li = document.createElement("li");
-      li.innerText = txt;
+      li.textContent = t.title;
+      if (t.done) li.style.textDecoration = "line-through";
 
-      let delBtn = document.createElement("button");
-      delBtn.innerText = "Remove";
-      delBtn.onclick = function() {
-        list.removeChild(li);
-      };
+      // toggle done
+      li.addEventListener("click", function() {
+        t.done = !t.done;
+        showTasks();
+      });
 
-      li.appendChild(delBtn);
+      // edit
+      let edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.style.marginLeft = "10px";
+      edit.addEventListener("click", function(e) {
+        e.stopPropagation();
+        let newTitle = prompt("Edit task:", t.title);
+        if (newTitle) t.title = newTitle.trim();
+        showTasks();
+      });
+
+      // remove
+      let rm = document.createElement("button");
+      rm.textContent = "Remove";
+      rm.style.marginLeft = "5px";
+      rm.addEventListener("click", function(e) {
+        e.stopPropagation();
+        tasks = tasks.filter(task => task.id !== t.id);
+        showTasks();
+      });
+
+      li.appendChild(edit);
+      li.appendChild(rm);
       list.appendChild(li);
+    });
+  }
 
-      input.value = "";
-
-    }
-  };
+  // filter
+  filter.addEventListener("change", showTasks);
 });
-
-
