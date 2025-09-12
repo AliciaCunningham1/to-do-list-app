@@ -22,9 +22,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
       input.value = "";
 
-
-      let addBtn = document.getElementById("addButton");
-
     }
   };
 });
