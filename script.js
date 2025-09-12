@@ -1,22 +1,31 @@
-// start with an empty array for tasks
-let tasks = [];
+/*
+ * JavaScript for To-Do List Assignment
+ * Completed version with all functionality
+ */
 
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('Page loaded!');
+let tasks = []; // Array to hold all tasks
 
-    // grab the elements from the page
-    let form = document.getElementById('addTaskForm');
-    let input = document.getElementById('taskTitle'); // matches HTML
-    let list = document.getElementById('taskList');
-    let filter = document.getElementById('filterTasks');
+// Event Listener: Add New Task
+document.getElementById('addTaskForm').addEventListener('submit', function (event) {
+    event.preventDefault(); // Prevent default form submission
 
-    // check if elements exist
-    if (!form) console.error('Form not found!');
-    if (!input) console.error('Input not found!');
-    if (!list) console.error('Task list not found!');
-    if (!filter) console.error('Filter dropdown not found!');
+    // Get task title from input field
+    const taskTitle = document.getElementById('taskTitle').value;
 
-    // add task when form is submitted
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        console
+    if (taskTitle.trim() !== '') {
+        // Add the new task to the tasks array
+        addTask(taskTitle);
+
+        // Clear the input field after adding
+        document.getElementById('taskTitle').value = '';
+    }
+});
+
+// Function: Add New Task
+function addTask(title) {
+    const newTask = {
+        id: Date.now(), // Unique ID using timestamp
+        title: title,
+        completed: false
+    };
+    tasks.pu
